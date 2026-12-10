@@ -137,10 +137,21 @@ rule trinity_stats:
     # TrinityStats.pl names the assembler "trinity" in its output
     $TRINITY_HOME/util/TrinityStats.pl {input.transcriptome} 2> {log} | sed -e 's/trinity/{params.assembler}/g' > {output.stats}
     # both tools write into the folder they run in, so they run in the folder of the outputs; the plot has a fixed name
+    
+    #trinity_stats cannot idetify non-trinity gene names - missleadingly reports transcipts as genes ==> report NA instead
+    if [ "{params.assembler}" != "trinity" ]; then
+      sed -i -e '/^Total rnaspades .genes.:/ s|[0-9]*$|NA (TrinityStats.pl cannot read genes ...)|' {output.stats}
+    fi
     RUN=$(pwd)
     cd $(dirname {output.exN50})
     $TRINITY_HOME/util/misc/contig_ExN50_statistic.pl "$RUN/{input.expression}" "$RUN/{input.transcriptome}" > $(basename {output.exN50}) 2>> "$RUN/{log}"
     $TRINITY_HOME/util/misc/plot_ExN50_statistic.Rscript $(basename {output.exN50}) &>> "$RUN/{log}"
+
+    #trinity_stats cannot idetify non-trinity gene names - missleadingly reports transcipts as genes ==> report as transcripts
+    if [ "{params.assembler}" != "trinity" ]; then
+      sed -i -e '1 s/num_genes/num_transcripts/' $(basename {output.exN50})
+    fi
+
     mv ExN50_plot.pdf $(basename {output.exN50plot})
     """
 
