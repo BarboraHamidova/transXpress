@@ -11,6 +11,10 @@ properties:
   trimmomatic_parameters:
     type: string
     description: Trimmomatic parameters. {adapters} stands for resources/adapters.fasta.
+  sortmerna:
+    type: boolean
+    default: false
+    description: true filters rRNA reads out of the trimmed reads with SortMeRNA before the assembly and the read quantification.
   assembler:
     type: string
     enum: [trinity, rnaspades]

@@ -81,6 +81,7 @@ Targets after the profile: a rule or a file (`results/qc/multiqc/before_trim/mul
 |---|---|---|
 | `samples_file` | `samples.txt` | the samples file |
 | `trimmomatic_parameters` | `ILLUMINACLIP:{adapters}:2:30:10 SLIDINGWINDOW:4:5 LEADING:5 TRAILING:5 MINLEN:25` | Trimmomatic steps; `{adapters}` is `resources/adapters.fasta` |
+| `sortmerna` | `false` | `true` filters rRNA reads out of the trimmed reads with SortMeRNA; the assembly and the read quantification use the rest |
 | `assembler` | `trinity` | `trinity` or `rnaspades` |
 | `trinity_parameters` | `--seqType fq` | extra Trinity options |
 | `strand_specific` | `""` | Trinity: `--SS_lib_type RF` (paired RF or FR, single F or R). rnaSPAdes: `--ss rf` or `--ss fr`. Also used for the read quantification (kallisto gets `--rf-stranded` or `--fr-stranded`) |

@@ -7,6 +7,9 @@ samples_file: "samples.txt"
 # Trimmomatic steps. {adapters} is resources/adapters.fasta.
 trimmomatic_parameters: "ILLUMINACLIP:{adapters}:2:30:10 SLIDINGWINDOW:4:5 LEADING:5 TRAILING:5 MINLEN:25"
 
+# true filters rRNA reads out of the trimmed reads with SortMeRNA; the assembly and the read quantification use the rest. A pair with one rRNA read is kept.
+sortmerna: false
+
 # trinity or rnaspades.
 assembler: "trinity"
 
@@ -24,8 +27,8 @@ targetp: "non-pl"
 signalp: "eukarya"
 
 # Path of a .sif image of SignalP or TargetP. "" runs the tool in the conda env of that name.
-signalp_container: ""
-targetp_container: ""
+signalp_container: "/$HOME/transXpress/transXpress/signalp.sif"
+targetp_container: "$HOME/transXpress/transXpress/targetp.sif"
 
 # Read strand. Trinity: "--SS_lib_type RF" (paired RF or FR, single F or R). rnaSPAdes: "--ss rf" or "--ss fr". "" is unstranded.
 strand_specific: ""
