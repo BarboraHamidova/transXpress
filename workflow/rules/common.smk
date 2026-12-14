@@ -66,6 +66,14 @@ DB_DIR = config["db_dir"].rstrip("/")
 DB_SHARED = DB_DIR != "resources/db"
 LINEAGE = config["lineage"] or ""
 
+
+# rRNA filtering of the trimmed reads (sortmerna: true). The rRNA database is one file of database.tar.gz of a
+# SortMeRNA release on GitHub; another release or file changes which reads count as rRNA.
+SORTMERNA = config["sortmerna"]
+SORTMERNA_DB_RELEASE = "4.3.4"
+SORTMERNA_DB = "smr_v4.3_default_db.fasta"
+SORTMERNA_REF = f"{DB_DIR}/sortmerna/{SORTMERNA_DB}"
+
 # Annotation starts hours into a run, so a shared folder (with the BLAST, hmmpress and cmpress index files) is checked before the first job.
 if DB_SHARED:
   if not LINEAGE:
