@@ -86,7 +86,7 @@ if DB_SHARED:
       f"{DB_DIR}/Pfam-A.hmm.h3i",
       f"{DB_DIR}/Rfam.cm",
       f"{DB_DIR}/Rfam.cm.i1i",
-      f"{DB_DIR}/busco_downloads/lineages/{LINEAGE}"]
+      f"{DB_DIR}/busco_downloads/lineages/{LINEAGE}"] + ([SORTMERNA_REF] if SORTMERNA else [])
     if not os.path.exists(path)]
   if db_missing:
     raise ValueError("db_dir %s lacks:\n  %s\nFill the folder with the download_databases target, see README.md."
