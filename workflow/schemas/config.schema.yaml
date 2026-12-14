@@ -162,6 +162,16 @@ properties:
   sprot_blastx_runtime:
     type: [string, integer]
     default: "12h"
+  sortmerna_memory:
+    type: [string, integer]
+    default: "16"
+  sortmerna_threads:
+    type: integer
+    minimum: 1
+    default: 8
+  sortmerna_runtime:
+    type: [string, integer]
+    default: "1d"
 
 required:
   - samples_file

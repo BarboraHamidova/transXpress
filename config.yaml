@@ -94,3 +94,7 @@ transdecoder_predict_runtime: "4h"
 sprot_blastx_memory: "2"
 sprot_blastx_threads: 4
 sprot_blastx_runtime: "12h"
+# Only with sortmerna: true; not measured.
+sortmerna_memory: "16"
+sortmerna_threads: 8
+sortmerna_runtime: "1d"
