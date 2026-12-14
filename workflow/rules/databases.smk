@@ -212,7 +212,7 @@ if not DB_SHARED:
     Run it once in an empty folder to fill a shared database folder.
     """
     input:
-      versions=["resources/db/uniprot_sprot.version", "resources/db/Pfam-A.version", "resources/db/Rfam.version"],
+      versions=["resources/db/uniprot_sprot.version", "resources/db/Pfam-A.version", "resources/db/Rfam.version"] + (["resources/db/sortmerna.version"] if SORTMERNA else []),
       lineage=[f"resources/db/busco_downloads/lineages/{LINEAGE}"] if LINEAGE else []
     output:
       "resources/db/versions.txt"
