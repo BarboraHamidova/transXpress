@@ -137,6 +137,17 @@ def trimmomatic_completed_parallel_jobs(wildcards):
   return expand(os.path.join(parallel_dir, "completed_{job_index}"), job_index=job_ids)
 
 
+def sortmerna_completed_parallel_jobs(wildcards):
+  """
+  The marker and counts files of the sortmerna_parallel jobs, one for each line of the samples file.
+  """
+  parallel_dir = checkpoints.trimmomatic_split.get(**wildcards).output[0]
+  # sorted: glob_wildcards returns the folder order, which differs between runs
+  job_ids = sorted(glob_wildcards(os.path.join(parallel_dir, "sample_{job_index}")).job_index)
+  return {"markers": expand("results/sortmerna/filtered_reads/completed_{job_index}", job_index=job_ids),
+          "counts": expand("results/sortmerna/filtered_reads/counts_{job_index}", job_index=job_ids)}
+
+
 def transcriptome_copy_input(wildcards):
   if config["assembler"] == "rnaspades":
     return {"transcriptome": getattr(rules.rnaspades.output, RNASPADES_FILTER)}
@@ -187,7 +198,7 @@ def parallel_annotation_tasks(wildcards):
   return expand("results/annotation/chunks/{task}/{index}.out", index=job_ids, task=wildcards["task"])
 
 # These rules run in the main job, not as cluster jobs
-localrules: all, clean, delete_intermediates, run_info, trimmomatic_split, trimmomatic_merge, samples_yaml_conversion, transcriptome_copy, summary_peps, orf_sets_pep, compare_qc_after_trim, fastqc_before_trim_warnings, IGV
+localrules: all, clean, delete_intermediates, run_info, trimmomatic_split, trimmomatic_merge, sortmerna_merge, samples_yaml_conversion, transcriptome_copy, summary_peps, orf_sets_pep, compare_qc_after_trim, fastqc_before_trim_warnings, IGV
 
 # The cluster writes its log into the log folder before the job starts, and not every cluster makes the folder.
 onstart:

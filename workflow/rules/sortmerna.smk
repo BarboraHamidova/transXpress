@@ -148,3 +148,26 @@ rule sortmerna_parallel:
       echo $SAMPLE $REPLICATE $OUT.U.fastq.gz > {output.marker} 2>> {log}
     fi
     """
+
+rule sortmerna_merge:
+  """
+  Lists the reads without rRNA of all lines of the samples file, and the rRNA counts of each line.
+  """
+  input:
+    unpack(sortmerna_completed_parallel_jobs)
+  output:
+    samples="results/sortmerna/samples_filtered.txt",
+    summary="results/sortmerna/rrna_summary.tsv"
+  log:
+    "logs/sortmerna_merge.log"
+  threads:
+    1
+  resources:
+    mem_mb=1024,
+    runtime="4h"
+  shell:
+    """
+    cat {input.markers} > {output.samples} 2> {log}
+    printf "sample\\treplicate\\treads_in\\treads_rrna\\treads_kept\\tpercent_rrna\\n" > {output.summary} 2>> {log}
+    cat {input.counts} >> {output.summary} 2>> {log}
+    """
