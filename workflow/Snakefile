@@ -13,6 +13,7 @@ include: "rules/assembly.smk"
 include: "rules/orfs.smk"
 include: "rules/expression.smk"
 include: "rules/annotation.smk"
+include: "rules/sortmerna.smk"
 
 # The default target has to be a rule of this file: Snakemake does not take the first rule of an included file.
 rule all:
