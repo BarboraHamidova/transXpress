@@ -143,6 +143,43 @@ if not DB_SHARED:
       printf "Rfam\\t%s\\n" "{params.release}" > {output.version}
       """
 
+  rule download_sortmerna_db:
+    """
+    Downloads database.tar.gz of the SortMeRNA release SORTMERNA_DB_RELEASE and keeps SORTMERNA_DB, the rRNA
+    database of sortmerna: true. The release publishes no checksum; run_info.txt holds the md5 of the file.
+    """
+    output:
+      fasta=f"resources/db/sortmerna/{SORTMERNA_DB}",
+      version="resources/db/sortmerna.version"
+    log:
+      "logs/download_sortmerna_db.log"
+    conda:
+      "../envs/sortmerna.yaml"
+    params:
+      release=SORTMERNA_DB_RELEASE,
+      db=SORTMERNA_DB,
+      url=f"https://github.com/biocore/sortmerna/releases/download/v{SORTMERNA_DB_RELEASE}/database.tar.gz"
+    threads:
+      1
+    resources:
+      mem_mb=2048,
+      runtime="4h"
+    shell:
+      """
+      archive=$(dirname {output.fasta})/database.tar.gz
+      wget -O "$archive" "{params.url}" &> {log}
+      # the archive may hold the file in a folder
+      member=$(tar -tzf "$archive" | grep -E '(^|/){params.db}$' || true)
+      if [ "$(printf '%s' "$member" | grep -c .)" != 1 ]; then
+        echo "database.tar.gz holds no single {params.db}; its files:" >> {log}
+        tar -tzf "$archive" >> {log}
+        exit 1
+      fi
+      tar -xzOf "$archive" "$member" > {output.fasta} 2>> {log}
+      test -s {output.fasta}
+      rm "$archive"
+      printf "SortMeRNA\\t%s\\t%s\\n" "{params.release}" "{params.db}" > {output.version}
+      """
 
   rule download_busco_lineage:
     """
