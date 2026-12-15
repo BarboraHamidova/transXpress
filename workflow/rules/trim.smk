@@ -107,9 +107,9 @@ rule samples_yaml_conversion:
   Converts samples_trimmed.txt to the YAML dataset file of rnaSPAdes.
   """
   input:
-    samples_txt="results/trimmomatic/samples_trimmed.txt"
+    samples_txt=READS_SAMPLES
   output:
-    samples_yaml="results/trimmomatic/samples_trimmed.yaml"
+    samples_yaml=READS_SAMPLES_YAML
   log:
     "logs/samples_yaml_conversion.log"
   threads:
