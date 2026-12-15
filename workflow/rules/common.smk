@@ -230,8 +230,8 @@ rule clean:
 
 rule delete_intermediates:
   """
-  Not run by default. Deletes the trimmed reads and the kallisto, bowtie2 and RSEM indexes, which no rule names
-  as output, so a later run has nothing to do.
+  Not run by default. Deletes the trimmed reads, the reads of SortMeRNA and the kallisto, bowtie2 and RSEM indexes,
+  which no rule names as output, so a later run has nothing to do.
   """
   threads:
     1
@@ -241,6 +241,7 @@ rule delete_intermediates:
   shell:
     """
     rm -f results/trimmomatic/trimmed_reads/*.fastq.gz
+    rm -f results/sortmerna/filtered_reads/*.fastq.gz
     rm -f results/expression/kallisto/transcriptome.fasta.kallisto_idx
     # the bowtie2.ok marker goes with the index
     rm -f results/expression/bowtie2_rsem/transcriptome.fasta.bowtie2.* results/expression/bowtie2_rsem/transcriptome.fasta.RSEM.*
