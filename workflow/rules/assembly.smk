@@ -3,7 +3,7 @@ rule trinity:
   Runs the Trinity assembly in one job, on the node-local disk when the scratch variable is set.
   """
   input:
-    samples="results/trimmomatic/samples_trimmed.txt"
+    samples=READS_SAMPLES
   output:
     # Trinity writes these two beside its output folder
     transcriptome="results/assembly/trinity.Trinity.fasta",
