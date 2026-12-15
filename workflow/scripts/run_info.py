@@ -178,6 +178,10 @@ with open(output[0], "w") as out:
   # md5 of the database files the annotation reads: the folder may hold another release than config.yaml names
   for key in ["pfam", "rfam", "sprot"]:
     out.write("%s_md5\t%s\n" % (key, md5_of(input[key])))
+    # only with sortmerna: true, so a run without it writes the lines of before
+  if params.sortmerna_db:
+    out.write("sortmerna_db\t%s\n" % params.sortmerna_db)
+    out.write("sortmerna_md5\t%s\n" % md5_of(input["sortmerna"]))
   out.write("deployment\t%s\n" % params.deployment)
   out.write("image\t%s\n" % params.image)
   out.write("image_file\t%s\n" % (image_info(params.image_file) if params.image else ""))

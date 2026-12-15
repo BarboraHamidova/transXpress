@@ -267,10 +267,12 @@ rule run_info:
     busco="results/summary/busco_report.txt",
     pfam=f"{DB_DIR}/Pfam-A.hmm",
     rfam=f"{DB_DIR}/Rfam.cm",
-    sprot=f"{DB_DIR}/uniprot_sprot.fasta"
+    sprot=f"{DB_DIR}/uniprot_sprot.fasta",
+    **({"sortmerna": SORTMERNA_REF} if SORTMERNA else {})
   output:
     "results/summary/run_info.txt"
   params:
+    sortmerna_db=f"{SORTMERNA_DB_RELEASE} {SORTMERNA_DB}" if SORTMERNA else "",
     deployment=DEPLOYMENT,
     # the rule envs come from the image only with apptainer
     image=MAIN_IMAGE if DeploymentMethod.APPTAINER in workflow.deployment_settings.deployment_method else "",
