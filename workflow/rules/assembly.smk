@@ -56,7 +56,7 @@ rule rnaspades:
   Runs rnaSPAdes. It writes three transcript sets, and rnaspades_filter picks the one that becomes transcriptome.fasta.
   """
   input:
-    samples="results/trimmomatic/samples_trimmed.yaml",
+    samples=READS_SAMPLES_YAML,
   output:
     default="results/assembly/rnaspades/transcripts.fasta",
     hard="results/assembly/rnaspades/hard_filtered_transcripts.fasta",
