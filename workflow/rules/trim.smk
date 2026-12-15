@@ -104,7 +104,7 @@ rule trimmomatic_merge:
 
 rule samples_yaml_conversion:
   """
-  Converts samples_trimmed.txt to the YAML dataset file of rnaSPAdes.
+  Converts the samples file of the assembly (READS_SAMPLES) to the YAML dataset file of rnaSPAdes.
   """
   input:
     samples_txt=READS_SAMPLES
