@@ -128,7 +128,7 @@ rule kallisto:
   Transcript quantification with kallisto (Trinity script).
   """
   input:
-    samples="results/trimmomatic/samples_trimmed.txt",
+    samples=READS_SAMPLES,
     transcriptome="results/summary/transcriptome.fasta",
     gene_trans_map="results/summary/transcriptome.gene_trans_map"
   output:
