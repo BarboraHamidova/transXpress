@@ -81,7 +81,7 @@ Targets after the profile: a rule or a file (`results/qc/multiqc/before_trim/mul
 |---|---|---|
 | `samples_file` | `samples.txt` | the samples file |
 | `trimmomatic_parameters` | `ILLUMINACLIP:{adapters}:2:30:10 SLIDINGWINDOW:4:5 LEADING:5 TRAILING:5 MINLEN:25` | Trimmomatic steps; `{adapters}` is `resources/adapters.fasta` |
-| `sortmerna` | `false` | `true` filters rRNA reads out of the trimmed reads with SortMeRNA; the assembly and the read quantification use the rest |
+| `sortmerna` | `false` | `true` filters rRNA reads out of the trimmed reads with SortMeRNA; the assembly and the read quantification use the rest; see [rRNA filtering](#rrna-filtering) |
 | `assembler` | `trinity` | `trinity` or `rnaspades` |
 | `trinity_parameters` | `--seqType fq` | extra Trinity options |
 | `strand_specific` | `""` | Trinity: `--SS_lib_type RF` (paired RF or FR, single F or R). rnaSPAdes: `--ss rf` or `--ss fr`. Also used for the read quantification (kallisto gets `--rf-stranded` or `--fr-stranded`) |
@@ -112,6 +112,10 @@ rnaSPAdes has no command-line option for this step. `run_rnaspades` in `workflow
 
 With `db_dir: "resources/db"`, each run downloads Pfam, Rfam and Swiss-Prot (about 6 GB) at the releases of `config.yaml` and checks the md5 of Pfam and Swiss-Prot. BUSCO downloads the latest dataset of its lineage, so BUSCO scores can differ between runs months apart.
 
+### rRNA filtering
+
+With `sortmerna: true`, SortMeRNA 8.0.2 sorts the trimmed reads of each line of `samples.txt` into rRNA and the rest, against `smr_v4.3_default_db.fasta` of the SortMeRNA 4.3.4 release (SILVA 16S/18S and 23S/28S, Rfam 5S and 5.8S). Trinity, rnaSPAdes, kallisto and `align_reads` then read `results/sortmerna/samples_filtered.txt` in place of `results/trimmomatic/samples_trimmed.txt`. A pair with one rRNA read stays with the reads that are not rRNA (`--paired_out`); only pairs with two rRNA reads go to the rRNA files. `results/sortmerna/rrna_summary.tsv` gives the reads in, rRNA and kept of each library (pairs for paired reads). FastQC after trimming still reads the trimmed reads. The index of the database is built once into `resources/sortmerna_idx`. The database can miss mitochondrial rRNA: in the T1 data (firefly), reads of mitochondrial 16S rRNA stayed with the kept reads. The Rfam annotation stays on as a check of what SortMeRNA lets through. To put the SortMeRNA database into a shared database folder, run `download_databases` there with `--config sortmerna=True`.
+
 For many runs, fill one shared folder once, and never run the target in it a second time:
 ```bash
 mkdir -p /path/to/databases/pfam38.2_rfam15.1_sprot2026_03 && cd /path/to/databases/pfam38.2_rfam15.1_sprot2026_03
@@ -139,6 +143,7 @@ runs/<name>/results/
 ├── assembly/                         # rnaspades/ or trinity.Trinity.fasta (+ .gene_trans_map)
 ├── expression/                       # kallisto/ (matrices), edger/ (one set per condition pair), bowtie2_rsem/ (only with align_reads)
 ├── trimmomatic/                      # samples_trimmed.txt, trimmed_reads/
+├── sortmerna/                        # only with sortmerna: true: samples_filtered.txt, rrna_summary.tsv, filtered_reads/
 └── qc/                               # fastqc/, multiqc/, assembly/ (ExN50 table and plot, busco/)
 ```
 
