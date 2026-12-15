@@ -74,6 +74,11 @@ SORTMERNA_DB_RELEASE = "4.3.4"
 SORTMERNA_DB = "smr_v4.3_default_db.fasta"
 SORTMERNA_REF = f"{DB_DIR}/sortmerna/{SORTMERNA_DB}"
 
+# The samples file that the assemblers and the read quantification read: the trimmed reads, or with sortmerna: true
+# the trimmed reads without rRNA. rnaSPAdes reads the YAML file of the same name.
+READS_SAMPLES = "results/sortmerna/samples_filtered.txt" if SORTMERNA else "results/trimmomatic/samples_trimmed.txt"
+READS_SAMPLES_YAML = READS_SAMPLES[:-len(".txt")] + ".yaml"
+
 # Annotation starts hours into a run, so a shared folder (with the BLAST, hmmpress and cmpress index files) is checked before the first job.
 if DB_SHARED:
   if not LINEAGE:
