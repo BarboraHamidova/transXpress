@@ -3,7 +3,7 @@ rule align_reads:
   Not run by default. Aligns the reads to the transcriptome with Bowtie2 and estimates abundance with RSEM.
   """
   input:
-    samples="results/trimmomatic/samples_trimmed.txt",
+    samples=READS_SAMPLES,
     transcriptome="results/summary/transcriptome.fasta",
     gene_trans_map="results/summary/transcriptome.gene_trans_map"
   output:
