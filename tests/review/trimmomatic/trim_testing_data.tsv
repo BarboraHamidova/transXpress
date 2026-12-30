@@ -1,0 +1,10 @@
+case	lines	blank	columns	final_newline	missing_files	paired_end	single_end	contents	expected_result
+case1_pe	5	0	5x4	yes	0	5	0	T1: SRR6345446 repl1-repl2 and SRR2103848 repl1-repl3, paired-end	baseline: 4 trimmed files per library; samples_trimmed.txt lists the R1-P and R2-P files
+case2_se	2	0	2x3	yes	0	0	2	SRR6345446.repl1 and SRR2103848.repl1, forward reads only	1 trimmed file (U) per library; 3-column lines in samples_trimmed.txt
+case3_mixed	3	0	1x3 2x4	yes	0	2	1	SRR6345446.repl1 and SRR2103848.repl1 paired-end; SRR6345446.repl2 forward reads only	2 libraries with 4 files, 1 library with 1 file; 4- and 3-column lines
+case4_blank	7	2	5x4	yes	0	5	0	case 1 plus a blank line after line 2 and at the end	same trimmed reads as case 1; no blank or broken line in samples_trimmed.txt
+case5_nonewline	5	0	5x4	no	0	5	0	case 1 without a newline after the last line	same trimmed reads as case 1; last library not lost
+case6_many	101	0	101x4	yes	0	101	0	the 5 T1 libraries in turn as lib001-lib101 (SRR6345446 first5k 21 times, the other 4 files 20 times)	101 libraries trimmed; samples_trimmed.txt in the lib001-lib101 order; lib001, lib006, ... same trimmed reads as case 1 repl1
+case7_plain	5	0	5x4	yes	0	5	0	case 1 with the first library as uncompressed .fastq	same trimmed reads as case 1
+case8_brokenout	2	0	2x4	yes	0	2	0	SRR6345446.repl1 and repl2, paired-end; fakebin/trimmomatic writes non-gzip output	trimming jobs fail at gzip -t; no file renamed to its final name; no samples_trimmed.txt
+
